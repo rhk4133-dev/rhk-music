@@ -1,70 +1,571 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Divine Esports Tournament</title>
-<link rel="stylesheet" href="style.css">
+<title>VRS ROUTE GUIDER</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #111;
+    min-height: 100vh;
+}
+
+.header {
+    padding: 25px 22px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+}
+
+.logo span {
+    color: #f5c400;
+}
+
+.main {
+    width: 100%;
+    max-width: 430px;
+    margin: 65px auto 0;
+    padding: 25px;
+}
+
+.top-line {
+    width: 55px;
+    height: 5px;
+    background: #f5c400;
+    border-radius: 10px;
+    margin-bottom: 50px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 17px 15px;
+    border: 1.5px solid #dedede;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    background: #fff;
+    color: #111;
+}
+
+input:focus {
+    border-color: #f5c400;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: -5px;
+    margin-bottom: 28px;
+    color: #222;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 9px;
+    background: #f5c400;
+    color: #111;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.login-btn:active {
+    transform: scale(.98);
+}
+
+.login-btn:disabled {
+    opacity: .65;
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    display: block;
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.success {
+    display: block;
+    background: #effaf0;
+    color: #237a32;
+}
+
+.loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,.88);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader.show {
+    display: flex;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #eee;
+    border-top-color: #f5c400;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media(max-height:650px) {
+    .main {
+        margin-top: 20px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<h1 class="title">🏆 Divine Esports Tournament</h1>
+<header class="header">
+    <div class="logo">VRS <span>ROUTE</span> GUIDER</div>
+</header>
 
-<!-- Match Progress Bar -->
-<div class="progress-bar">
-  <div class="progress" id="progress" style="width:0%;"></div>
-  <div class="progress-labels">
-    <span>Match 1</span>
-    <span>Match 2</span>
-    <span>Match 3</span>
-    <span>Match 4</span>
-  </div>
+<main class="main">
+
+    <div class="top-line"></div>
+
+    <h1>Welcome back</h1>
+
+    <p class="subtitle">
+        Login to your driver account and get started.
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+
+        <div class="field">
+            <label for="email">EMAIL ADDRESS</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="password">PASSWORD</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    id="togglePassword"
+                >SHOW</button>
+            </div>
+        </div>
+
+        <span class="forgot" id="forgotPassword">
+            Forgot password?
+        </span>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+            LOGIN
+        </button>
+
+    </form>
+
+</main>
+
+<div class="loader" id="loader">
+    <div class="spinner"></div>
 </div>
 
-<!-- Match Buttons -->
-<div class="match-buttons">
-  <button onclick="showMatch(1)">Press Match 1 to see results</button>
-  <button onclick="showMatch(2)">Press Match 2 to see results</button>
-  <button onclick="showMatch(3)">Press Match 3 to see results</button>
-  <button onclick="showMatch(4)">Press Match 4 to see results</button>
-</div>
+<script type="module">
 
-<!-- Match Image -->
-<div class="match-image">
-  <img id="matchImg" src="" alt="Match Result" style="display:none;">
-</div>
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-<!-- Leaderboard -->
-<h2>📊 Leaderboard</h2>
-<table id="leaderboard">
-  <tr>
-    <th>Rank</th>
-    <th>Team</th>
-    <th>Total Points</th>
-  </tr>
-</table>
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-<p id="updateText">Updated leaderboard will publish after Match 4</p>
+import {
+    getFirestore,
+    doc,
+    getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<!-- Teams Grid (12 teams) -->
-<h2>👥 Teams</h2>
 
-<div class="teams">
-  <div class="team"><img src="team1.png"><p>Team 1</p></div>
-  <div class="team"><img src="team2.png"><p>Team 2</p></div>
-  <div class="team"><img src="team3.png"><p>Team 3</p></div>
-  <div class="team"><img src="team4.png"><p>Team 4</p></div>
-  <div class="team"><img src="team5.png"><p>Team 5</p></div>
-  <div class="team"><img src="team6.png"><p>Team 6</p></div>
-  <div class="team"><img src="team7.png"><p>Team 7</p></div>
-  <div class="team"><img src="team8.png"><p>Team 8</p></div>
-  <div class="team"><img src="team9.png"><p>Team 9</p></div>
-  <div class="team"><img src="team10.png"><p>Team 10</p></div>
-  <div class="team"><img src="team11.png"><p>Team 11</p></div>
-  <div class="team"><img src="team12.png"><p>Team 12</p></div>
-</div>
+// FIREBASE CONFIG
 
-<script src="script.js"></script>
+const firebaseConfig = {
+    apiKey: "AIzaSyBND3n2ag9qGZG5SJPOKNVYr2dHNLwoY7D4A",
+    authDomain: "rhk-music-24bbc.firebaseapp.com",
+    databaseURL: "https://rhk-music-24bbc-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "rhk-music-24bbc",
+    storageBucket: "rhk-music-24bbc.firebasestorage.app",
+    messagingSenderId: "571438674805",
+    appId: "1:571438674805:web:bcfe7856316b638d08193c",
+    measurementId: "G-RF4GEDGP9N"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+// ELEMENTS
+
+const loader = document.getElementById("loader");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+
+let loginInProgress = false;
+let checkingExistingUser = false;
+
+function showLoader(value) {
+    loader.classList.toggle("show", value);
+}
+
+function showMessage(text, type = "error") {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+}
+
+function getError(error) {
+
+    console.error("FIREBASE ERROR:", error);
+
+    const errors = {
+        "auth/invalid-email":
+            "Invalid email address.",
+
+        "auth/user-not-found":
+            "User account not found.",
+
+        "auth/wrong-password":
+            "Incorrect password.",
+
+        "auth/invalid-credential":
+            "Incorrect email or password.",
+
+        "auth/too-many-requests":
+            "Too many attempts. Try again later.",
+
+        "auth/network-request-failed":
+            "Network error. Check your internet.",
+
+        "auth/user-disabled":
+            "Your account has been disabled.",
+
+        "permission-denied":
+            "Firestore permission denied. Check Security Rules.",
+
+        "firestore/permission-denied":
+            "Firestore permission denied. Check Security Rules.",
+
+        "unavailable":
+            "Firebase service unavailable. Try again.",
+
+        "failed-precondition":
+            "Firestore database configuration error."
+    };
+
+    const code = error.code || "unknown-error";
+
+    return "Firebase Error: " +
+        code + " - " +
+        (errors[code] || error.message || "Unknown error.");
+}
+
+
+// DRIVER VERIFICATION
+
+async function verifyDriver(user) {
+
+    const driverRef = doc(db, "drivers", user.uid);
+
+    const driverSnap = await getDoc(driverRef);
+
+    if (!driverSnap.exists()) {
+        const error = new Error("DRIVER_NOT_FOUND");
+        error.code = "DRIVER_NOT_FOUND";
+        throw error;
+    }
+
+    const driverData = driverSnap.data();
+
+    if (
+        driverData.role !== "driver" ||
+        driverData.status !== "approved"
+    ) {
+        const error = new Error("DRIVER_NOT_APPROVED");
+        error.code = "DRIVER_NOT_APPROVED";
+        throw error;
+    }
+
+    return true;
+}
+
+
+// ERROR HANDLER
+
+async function handleLoginError(error) {
+
+    console.error("LOGIN ERROR:", error);
+
+    if (
+        error.code === "DRIVER_NOT_FOUND" ||
+        error.code === "DRIVER_NOT_APPROVED"
+    ) {
+        showMessage(
+            "Driver account is not approved. Contact administrator."
+        );
+        return;
+    }
+
+    showMessage(getError(error));
+}
+
+
+// CHECK EXISTING LOGIN
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user || loginInProgress || checkingExistingUser) {
+        return;
+    }
+
+    checkingExistingUser = true;
+    showLoader(true);
+
+    try {
+
+        await verifyDriver(user);
+
+        window.location.replace("home.html");
+
+    } catch (error) {
+
+        await handleLoginError(error);
+
+        try {
+            await signOut(auth);
+        } catch (signOutError) {
+            console.error("SIGN OUT ERROR:", signOutError);
+        }
+
+        showLoader(false);
+
+    } finally {
+        checkingExistingUser = false;
+    }
+});
+
+
+// SHOW / HIDE PASSWORD
+
+document.getElementById("togglePassword")
+.addEventListener("click", () => {
+
+    const password = document.getElementById("password");
+    const button = document.getElementById("togglePassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        button.textContent = "SHOW";
+    }
+});
+
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    if (loginInProgress) return;
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    clearMessage();
+
+    loginInProgress = true;
+    loginBtn.disabled = true;
+    loginBtn.textContent = "PLEASE WAIT...";
+
+    showLoader(true);
+
+    try {
+
+        const credential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        await verifyDriver(credential.user);
+
+        window.location.replace("home.html");
+
+    } catch (error) {
+
+        await handleLoginError(error);
+
+        if (auth.currentUser) {
+            try {
+                await signOut(auth);
+            } catch (signOutError) {
+                console.error(signOutError);
+            }
+        }
+
+    } finally {
+
+        showLoader(false);
+        loginInProgress = false;
+        loginBtn.disabled = false;
+        loginBtn.textContent = "LOGIN";
+    }
+});
+
+
+// FORGOT PASSWORD
+
+document.getElementById("forgotPassword")
+.addEventListener("click", async () => {
+
+    const email = document.getElementById("email").value.trim();
+
+    clearMessage();
+
+    if (!email) {
+        showMessage("Enter your registered email address first.");
+        document.getElementById("email").focus();
+        return;
+    }
+
+    showLoader(true);
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        showMessage(
+            "If the account exists, a password reset email has been sent.",
+            "success"
+        );
+
+    } catch (error) {
+
+        showMessage(getError(error));
+
+    } finally {
+
+        showLoader(false);
+    }
+});
+
+</script>
 
 </body>
 </html>
